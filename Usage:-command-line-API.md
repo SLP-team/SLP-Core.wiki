@@ -1,6 +1,6 @@
 This page gives a fine-grained example of how to use the command-line API step-by-step, with explanations, for both a typical natural language use-case and a code use-case. Here, I presume some 'train' and 'test' directory with your data. These examples are analogous to the library API examples in the code base.
 
-**A typical natural language use-case:**  
+## A typical natural language use-case:
 (think: closed vocabularies, modeling each line separately, etc).  
 - First some common flags for lexing:
   * `-l simple` tells the Jar to use the `simple` (default) lexer which splits on whitespace and punctuation, preserving punctuation as a separate token. No specific NLP lexers are included, but see footnote<sup>1</sup> to use your own; 
@@ -27,7 +27,7 @@ This page gives a fine-grained example of how to use the command-line API step-b
 - Note that if we didn't want to store the counter, we could do the train, test steps in one go with `train-test` mode:  
 &nbsp;&nbsp;&nbsp;&nbsp;`java -jar SLP-Core_v0.2.jar train-test --train train --test test -v train.vocab --closed -o 4 --model adm --per-line -l simple --delims`
 
-**A typical Java use-case:**  
+## A typical Java use-case:
 The Java example shows off some more advanced options that make more sense with the nested nature of code. It doesn't need to make a vocabulary or close it since all tokens are relevant, but it does use cache components and nested modeling. We also demonstrate the new `--giga` option that uses a counter that is far more efficient for very large (giga-token) corpora:
 - Train the model with 6-grams and write to file:  
 &nbsp;&nbsp;&nbsp;&nbsp;`java -jar SLP-Core_v0.2.jar train --train train --counter train.counts --vocabulary train.vocab --order 6 -l java --delims --giga`  
@@ -45,6 +45,6 @@ The Java example shows off some more advanced options that make more sense with 
 - Again, if you don't want to store the counts, consider using the `train-test` mode:  
 &nbsp;&nbsp;&nbsp;&nbsp;`java -jar SLP-Core_v0.2.jar train-test --train train --test test -o 6 -m jm -c -n -l java --delims`  
 
-As a side note, if you have no train/test split but want to get 'self-entropy' (like 10-fold cross-validation), simply specify the same train and test file. This will be interpreted as 'self-testing' (or set the explicit flag `-s`) by the model and will make it 'forget' every sequence right before modeling it, and then 'relearn' it. This way, you get accurate, 'infinite-fold' cross-validation!
+As a final note, if you have no train/test split but want to get 'self-entropy' (like 10-fold cross-validation), simply specify the same train and test file (or set the explicit flag `-s`). This will be interpreted as 'self-testing' by the model and will make it 'forget' every sequence right before modeling it, and then 'relearn' it. This way, you get accurate, 'infinite-fold' cross-validation!
 
 <sup>1</sup> To use pre-tokenized text, write your tokens tab-separated and preserve the original line-breaks (if needed). Then, use the `-l tokens` lexer to read in your tokens by splitting on tabs. 
