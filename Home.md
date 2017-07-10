@@ -1,3 +1,4 @@
+# What is SLP?
 SLP stands for Software Language Processing (SLP), a play on Natural Langue Processing (NLP). This recent field attacks the complexity of software by treating it first and foremost as a means of communication between developers, which yet serves a very concrete purpose. This perspective allows us to combine insights from *linguistics*, *software engineering research* and *programming languages research* to create better models of software. In this perspective, code is a kind of language, and language models are very useful (think of Siri, auto-correct, chat-bots: all powered by language models).
 
 # Why a new tool?
