@@ -45,6 +45,13 @@ The Java example shows off some more advanced options that make more sense with 
 - Again, if you don't want to store the counts, consider using the `train-test` mode:  
 &nbsp;&nbsp;&nbsp;&nbsp;`java -jar SLP-Core_v0.2.jar train-test --train train --test test -o 6 -m jm -c -n -l java --delims`  
 
+**Other options:**  
+The package allows you to lex the text before running the rest of the models, with the same lexing options as before. You can then read in the lexed text using `-l tokens`. Lexed text is written to file as tokens separated by tabs per line as in the original file. This can also be used to pre-lex your text with whatever lexer you prefer (e.g. Pygments) and then read it into this package.
+- To lex corpus to parallel directory in lexed format (two positional arguments: source-path, target-path):  
+&nbsp;&nbsp;&nbsp;&nbsp;`java -jar SLP-Core_v0.2.jar lex train train-lexed -l java --delims`  
+- To do the same except also translate the tokens to indices in a vocabulary first, and store said vocabulary as well (e.g. to compare with another toolkit without risking that it will lex your tokens differently):  
+&nbsp;&nbsp;&nbsp;&nbsp;`java -jar SLP-Core_v0.2.jar lex-ix train train-lexed-ix -v train.vocab -l java --delims`  
+
 As a final note, if you have no train/test split but want to get 'self-entropy' (like 10-fold cross-validation), simply specify the same train and test file (or set the explicit flag `-s`). This will be interpreted as 'self-testing' by the model and will make it 'forget' every sequence right before modeling it, and then 'relearn' it. This way, you get accurate, 'infinite-fold' cross-validation!
 
 <sup>1</sup> To use pre-tokenized text, write your tokens tab-separated and preserve the original line-breaks (if needed). Then, use the `-l tokens` lexer to read in your tokens by splitting on tabs. 
